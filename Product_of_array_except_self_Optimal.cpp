@@ -1,0 +1,27 @@
+# include<iostream>
+# include<vector>
+
+using namespace std;
+
+int main(){
+	vector<int> nums = {1,2,3,4};
+	vector<int> suffix(nums.size(), 1);
+	vector <int> ans(nums.size(), 1);
+
+
+	for (int i = 1; i < nums.size(); i++){
+		ans[i] = ans[i-1] * nums[i-1];
+	}
+	int suff = 1;
+	for (int i = nums.size() - 2; i >= 0; i--){
+		suff *= nums[i+1];
+		ans[i] *= suff;
+	}
+
+
+	for (int i = 0; i < ans.size(); i++){
+		cout << ans[i] << " ";
+	}
+
+	return 0;
+}
